@@ -3905,6 +3905,97 @@ func (s *QueryVideogenerationTaskResponse) SetOriginalSnapshot(v string) *QueryV
 	return s
 }
 
+type DeleteVideogenerationRequest struct {
+	// OAuth模式下的授权token
+	AuthToken         *string `json:"auth_token,omitempty" xml:"auth_token,omitempty"`
+	ProductInstanceId *string `json:"product_instance_id,omitempty" xml:"product_instance_id,omitempty"`
+	// 供应商任务id
+	ProviderTaskId *string `json:"provider_task_id,omitempty" xml:"provider_task_id,omitempty" require:"true"`
+}
+
+func (s DeleteVideogenerationRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteVideogenerationRequest) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteVideogenerationRequest) SetAuthToken(v string) *DeleteVideogenerationRequest {
+	s.AuthToken = &v
+	return s
+}
+
+func (s *DeleteVideogenerationRequest) SetProductInstanceId(v string) *DeleteVideogenerationRequest {
+	s.ProductInstanceId = &v
+	return s
+}
+
+func (s *DeleteVideogenerationRequest) SetProviderTaskId(v string) *DeleteVideogenerationRequest {
+	s.ProviderTaskId = &v
+	return s
+}
+
+type DeleteVideogenerationResponse struct {
+	// 请求唯一ID，用于链路跟踪和问题排查
+	ReqMsgId *string `json:"req_msg_id,omitempty" xml:"req_msg_id,omitempty"`
+	// 结果码，一般OK表示调用成功
+	ResultCode *string `json:"result_code,omitempty" xml:"result_code,omitempty"`
+	// 异常信息的文本描述
+	ResultMsg *string `json:"result_msg,omitempty" xml:"result_msg,omitempty"`
+	// 供应商任务id
+	ProviderTaskId *string `json:"provider_task_id,omitempty" xml:"provider_task_id,omitempty"`
+	// 已取消
+	CancelStatus *string `json:"cancel_status,omitempty" xml:"cancel_status,omitempty"`
+	// 错误编码
+	ErrorCode *string `json:"error_code,omitempty" xml:"error_code,omitempty"`
+	// 错误消息
+	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
+}
+
+func (s DeleteVideogenerationResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteVideogenerationResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteVideogenerationResponse) SetReqMsgId(v string) *DeleteVideogenerationResponse {
+	s.ReqMsgId = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetResultCode(v string) *DeleteVideogenerationResponse {
+	s.ResultCode = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetResultMsg(v string) *DeleteVideogenerationResponse {
+	s.ResultMsg = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetProviderTaskId(v string) *DeleteVideogenerationResponse {
+	s.ProviderTaskId = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetCancelStatus(v string) *DeleteVideogenerationResponse {
+	s.CancelStatus = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetErrorCode(v string) *DeleteVideogenerationResponse {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *DeleteVideogenerationResponse) SetErrorMessage(v string) *DeleteVideogenerationResponse {
+	s.ErrorMessage = &v
+	return s
+}
+
 type Client struct {
 	Endpoint                *string
 	RegionId                *string
@@ -4035,7 +4126,7 @@ func (client *Client) DoRequest(version *string, action *string, protocol *strin
 				"req_msg_id":       antchainutil.GetNonce(),
 				"access_key":       client.AccessKeyId,
 				"base_sdk_version": tea.String("TeaSDK-2.0"),
-				"sdk_version":      tea.String("1.2.8"),
+				"sdk_version":      tea.String("1.2.9"),
 				"_prod_code":       tea.String("CREATIVE"),
 				"_prod_channel":    tea.String("default"),
 			}
@@ -5094,6 +5185,42 @@ func (client *Client) QueryVideogenerationTaskEx(request *QueryVideogenerationTa
 	}
 	_result = &QueryVideogenerationTaskResponse{}
 	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.creative.videogeneration.task.query"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 视频任务取消接口
+//
+// Summary: 视频任务取消接口
+func (client *Client) DeleteVideogeneration(request *DeleteVideogenerationRequest) (_result *DeleteVideogenerationResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteVideogenerationResponse{}
+	_body, _err := client.DeleteVideogenerationEx(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Description:
+//
+// Description: 视频任务取消接口
+//
+// Summary: 视频任务取消接口
+func (client *Client) DeleteVideogenerationEx(request *DeleteVideogenerationRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteVideogenerationResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = &DeleteVideogenerationResponse{}
+	_body, _err := client.DoRequest(tea.String("1.0"), tea.String("antdigital.creative.videogeneration.delete"), tea.String("HTTPS"), tea.String("POST"), tea.String("/gateway.do"), tea.ToMap(request), headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
